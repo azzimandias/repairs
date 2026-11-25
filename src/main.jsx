@@ -31,6 +31,7 @@ const themeValue = (name) => themeStyles.getPropertyValue(name).trim();
 const themeNumber = (name) => Number.parseFloat(themeValue(name));
 import { buildListUrl, columnKeys, readListUrlState } from './list-url-state';
 import { fetchInternalUsdRate } from './api';
+import ColumnFilter from './ColumnFilter';
 
 const homeUrl = import.meta.env.VITE_HOME_URL || '/';
 const emptyRequest = { id: '', status: '', status_id: null, equipment: '', client: '' };
@@ -680,18 +681,10 @@ function RequestsListPage({ currentUser }) {
     setPage(1);
   }
 
-  function columnInput(key, label, kind = 'text') {
-    const props = { className: 'column-filter', size: 'small', variant: 'borderless',
-      'aria-label': label, placeholder: label };
-    if (kind === 'date') {
-      return <DatePicker {...props} format="DD.MM.YYYY" value={filters[key] ? dayjs(filters[key]) : null}
-        onChange={date => updateFilter(key, date ? date.format('YYYY-MM-DD') : '')} />;
-    }
-    if (kind === 'number') {
-      return <InputNumber {...props} controls={false} value={filters[key] || null}
-        onChange={value => updateFilter(key, value == null ? '' : String(value))} />;
-    }
-    return <Input {...props} allowClear value={filters[key]} onChange={event => updateFilter(key, event.target.value)} />;
+  function columnInput(key, label, type = 'text', options, controlProps = {}) {
+    return <ColumnFilter label={label} type={type} value={filters[key]} options={options}
+      emptyValue={type === 'select' ? 'all' : undefined} controlProps={controlProps}
+      onChange={value => updateFilter(key, value)} />;
   }
 
   function openRequest(requestId) {
@@ -784,37 +777,20 @@ function RequestsListPage({ currentUser }) {
               <th>{columnInput('equipment', 'Оборудование')}</th>
               <th>{columnInput('serialNumber', 'Серийный номер')}</th>
               <th>{columnInput('client', 'Клиент')}</th>
-              <th>
-                <Select size="small" variant="borderless" className="column-filter" aria-label="Менеджер"
-                  showSearch optionFilterProp="label" value={filters.manager}
-                  onChange={(value) => updateFilter('manager', value)}
-                  options={[{ value: 'all', label: 'Менеджер' },
-                    ...managerOptions.map((manager) => ({ value: String(manager.id), label: manager.label }))]} />
-              </th>
+              <th>{columnInput('manager', 'Менеджер', 'select', managerOptions.map(manager => ({ value: String(manager.id), label: manager.label })), { showSearch: true, optionFilterProp: 'label' })}</th>
               <th>{columnInput('issueDate', 'Дата выдачи', 'date')}</th>
               <th>{columnInput('price', 'Стоимость, $', 'number')}</th>
-              <th>
-                <Select size="small" variant="borderless" className="column-filter" aria-label="Тип ремонта"
-                  value={filters.repairType} onChange={(value) => updateFilter('repairType', value)}
-                  options={[{ value: 'all', label: 'Тип ремонта' }, { value: 'Платный' }, { value: 'Гарантийный' }]} />
-              </th>
-              <th>
-                <Select size="small" variant="borderless" className="column-filter" aria-label="Статус заявки"
-                  placeholder="Статус заявки" allowClear showSearch optionFilterProp="searchText"
-                  styles={{ placeholder: { color: 'white' }, content: { color: 'white' } }}
-                  popupMatchSelectWidth={380} value={filters.status || undefined}
-                  onChange={value => updateFilter('status', value || '')}
-                  options={requestStatusRoadmap.map(step => ({
+              <th>{columnInput('repairType', 'Тип ремонта', 'select', [{ value: 'Платный', label: 'Платный' }, { value: 'Гарантийный', label: 'Гарантийный' }])}</th>
+              <th>{columnInput('status', 'Статус заявки', 'select', requestStatusRoadmap.map(step => ({
                     value: String(step.number), label: step.status, role: step.role,
                     searchText: `${step.status} ${step.role}`,
-                  }))}
-                  optionRender={({ data }) => (
+                  })), { showSearch: true, optionFilterProp: 'searchText', popupMatchSelectWidth: 380,
+                    optionRender: ({ data }) => (
                     <div className="status-option">
                       <span>{data.label}</span>
                       <span className={`status-role-tag ${getRoadmapRoleClass(data.role)}`}>{data.role}</span>
                     </div>
-                  )} />
-              </th>
+                  ) })}</th>
             </tr>
           </thead>
           <tbody>

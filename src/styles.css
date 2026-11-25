@@ -1904,6 +1904,106 @@ td { color: #243244; font-size: 12px; }
   text-align: center;
 }
 .requests-table .column-filter .ant-input-number-input-wrap { width: 100%; }
+.column-filter-header {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  color: inherit;
+  text-transform: none;
+}
+.column-filter-main {
+  position: relative;
+  display: flex;
+  flex: 1 1 100%;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  height: 100%;
+}
+.column-filter-label {
+  position: absolute;
+  z-index: 1;
+  inset-inline: 8px;
+  top: 50%;
+  overflow: hidden;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 14px;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transform: translateY(-50%);
+  transition: top .12s ease, font-size .12s ease, color .12s ease;
+  pointer-events: none;
+}
+.column-filter-control {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  color: #d2d7dd;
+  background: transparent;
+  text-align: center;
+}
+.column-filter-control .ant-select-selector,
+.column-filter-control.ant-picker,
+.column-filter-control.ant-input-number,
+.column-filter-control.ant-input-affix-wrapper,
+.column-filter-control.ant-input {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding-inline: 2px;
+  border: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  color: #d2d7dd !important;
+}
+.column-filter-header :is(.ant-select-focused .ant-select-selector, .ant-picker-focused, .ant-input-number-focused, .ant-input-affix-wrapper-focused, input:focus, input:focus-visible) {
+  outline: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+.column-filter-control :is(input, .ant-select-selection-item, .ant-select-selection-placeholder, .ant-picker-input > input) {
+  padding: 0 8px;
+  color: #d2d7dd !important;
+  font-size: 12px;
+  line-height: 14px;
+  text-align: left;
+}
+.column-filter-control :is(.ant-select-arrow, .ant-picker-suffix, .ant-select-clear, .ant-input-clear-icon) {
+  color: #d2d7dd !important;
+}
+.column-filter-header:not(.is-raised) .column-filter-control :is(input, .ant-select-selection-item, .ant-picker-input > input) {
+  color: transparent !important;
+  caret-color: transparent;
+}
+.column-filter-header.is-raised .column-filter-label {
+  top: 2px;
+  text-align: left;
+  color: #fff;
+  font-size: 10px;
+  line-height: 11px;
+  transform: none;
+}
+.column-filter-header.is-raised .column-filter-control {
+  padding-top: 9px;
+}
+html[data-page-theme="main"] .requests-table thead th:has(.column-filter-header.is-raised) { background-color: #40566f; }
+html[data-page-theme="main"] .requests-table .column-filter-header .column-filter-control.ant-select,
+html[data-page-theme="main"] .requests-table .column-filter-header .column-filter-control.ant-select .ant-select-selector,
+html[data-page-theme="main"] .requests-table .column-filter-header .column-filter-control.ant-select:is(:hover, :focus, :focus-within, .ant-select-focused, .ant-select-open) .ant-select-selector {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+html[data-page-theme="main"] .requests-table .column-filter-header .column-filter-control.ant-select .ant-select-selector::after {
+  content: none !important;
+}
 .status-option {
   display: flex;
   align-items: center;
