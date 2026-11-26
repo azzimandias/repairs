@@ -33,7 +33,14 @@ import { buildListUrl, columnKeys, readListUrlState } from './list-url-state';
 import { fetchInternalUsdRate } from './api';
 import ColumnFilter from './ColumnFilter';
 
-const homeUrl = import.meta.env.VITE_HOME_URL || '/';
+function getUrlWithoutPort(path) {
+  const url = new URL(path, window.location.href);
+
+  return `${url.protocol}//${url.hostname}${url.pathname}${url.search}${url.hash}`;
+}
+
+const homeUrl = getUrlWithoutPort(import.meta.env.VITE_HOME_URL || '/');
+const logoutUrl = getUrlWithoutPort('/logout');
 const emptyRequest = { id: '', status: '', status_id: null, equipment: '', client: '' };
 
 const emptyRequestDetails = {
@@ -520,7 +527,7 @@ function GlobalHeader({ currentUser }) {
           items: [
             {
               key: 'logout',
-              label: <a href="/logout">Выйти</a>,
+              label: <a href={logoutUrl}>Выйти</a>,
             },
           ],
         }}
@@ -861,7 +868,7 @@ function RequestPage({ currentUser, requestId }) {
     return () => observer.disconnect();
   }, []);
   const isNewRequest = requestId === 'new';
-  const canEditEquipment = hasUserAcl(currentUser, 78);
+  const canEditEquipment = hasUserAcl(currentUser, 78) || hasUserAcl(currentUser, 79);
   const canEditRepair = hasUserAcl(currentUser, 79);
   const canEditClient = hasUserAcl(currentUser, 80);
   const [request, setRequest] = useState(emptyRequest);
