@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { DatePicker, Input, InputNumber, Select } from 'antd';
+import { DatePicker, Input, InputNumber, Select, Tooltip } from 'antd';
 import dayjs from 'dayjs';
 
 /** Shared floating-label filter used inside table heading cells. */
@@ -43,11 +43,13 @@ export default function ColumnFilter({
   }
 
   return (
-    <div className={`column-filter-header${raised ? ' is-raised' : ''}`}>
-      <div className="column-filter-main">
-        <span className="column-filter-label">{label}</span>
-        {control}
+    <Tooltip title={`Фильтр по колонке "${label}"`}>
+      <div className={`column-filter-header${raised ? ' is-raised' : ''}`}>
+        <div className="column-filter-main">
+          <span className="column-filter-label">{label}</span>
+          {control}
+        </div>
       </div>
-    </div>
+    </Tooltip>
   );
 }
