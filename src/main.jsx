@@ -6,6 +6,7 @@ import {
     HomeOutlined,
     PlusOutlined,
     PrinterOutlined,
+    QuestionCircleOutlined,
     SaveOutlined,
     DeleteOutlined,
     RollbackOutlined,
@@ -32,6 +33,7 @@ const themeNumber = (name) => Number.parseFloat(themeValue(name));
 import { buildListUrl, columnKeys, readListUrlState } from './list-url-state';
 import { fetchInternalUsdRate } from './api';
 import ColumnFilter from './ColumnFilter';
+import HelpPage from './HelpPage';
 
 function getUrlWithoutPort(path) {
   const url = new URL(path, window.location.href);
@@ -202,11 +204,6 @@ const printDocumentItems = [
   { key: 'completed-repair-act', label: 'Акт ремонта', aclIds: [79], minimumStatus: 400 },
   { key: 'invoice-request', label: 'Заявка на счет', aclIds: [79, 80], minimumStatus: 600 },
 ];
-
-const menu = [
-    { key: '/', icon: <CopyOutlined />, label: <a href="/">Заявки</a> },
-];
-
 
 const requestStatusRoadmap = [
   { number: 100, status: 'В обработке', role: 'Склад', completionLabel: 'Заявка обработана' },
@@ -446,6 +443,10 @@ function canUserManageRoadmapRole(user, role) {
 
 function App({ currentUser }) {
   const path = window.location.pathname;
+  if (path === '/help' || path === '/help/') {
+    return <HelpPage><GlobalHeader currentUser={currentUser} /></HelpPage>;
+  }
+
   const detailMatch = path.match(/^\/requests\/([^/]+)$/);
 
   if (detailMatch) {
@@ -504,7 +505,14 @@ function AppRoot() {
 function GlobalHeader({ currentUser }) {
   const userName = formatUserName(currentUser) || 'Пользователь';
   const { pathname } = window.location;
-  const activeMenuKey = pathname.startsWith('/requests/') ? '/' : pathname;
+  const activeMenuKey = pathname === '/help' || pathname === '/help/' ? '/help' : '/';
+  const helpLinkProps = pathname.startsWith('/requests/')
+    ? { target: '_blank', rel: 'noopener', 'aria-label': 'Справка (в новой вкладке)' }
+    : {};
+  const menu = [
+    { key: '/', icon: <CopyOutlined />, label: <a href="/">Заявки</a> },
+    { key: '/help', icon: <QuestionCircleOutlined />, label: <a href="/help" {...helpLinkProps}>Справка</a> },
+  ];
 
   return (
     <div className="ui-topmenu">
@@ -534,9 +542,9 @@ function GlobalHeader({ currentUser }) {
         placement="bottomRight"
         trigger={['hover']}
       >
-        <div className="ui-topmenu-user" title="Текущий пользователь">
+        <div className="ui-topmenu-user" title={userName}>
           <span className="ui-topmenu-initial">{userName.charAt(0)}</span>
-          <div>{userName}</div>
+          <div className="ui-topmenu-user-name">{userName}</div>
         </div>
       </Dropdown>
       </div>

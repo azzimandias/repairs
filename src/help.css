@@ -1,0 +1,120 @@
+body:has(.help-page) {
+  min-width: 0;
+}
+
+.help-page {
+  min-height: 100vh;
+  color: var(--ui-text);
+  font: 14px/1.6 var(--ui-font);
+}
+
+.help-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.help-layout {
+  display: grid;
+  grid-template-columns: minmax(200px, 250px) minmax(0, 1fr);
+  align-items: start;
+  gap: 20px;
+  width: min(1120px, calc(100% - 32px));
+  margin: 20px auto 28px;
+}
+
+.help-contents,
+.help-section {
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-card-radius);
+}
+
+.help-contents {
+  position: sticky;
+  top: calc(var(--ui-nav-height) + var(--ui-pagebar-height) + 20px);
+}
+
+.help-contents h2,
+.help-section h2 {
+  padding: 9px 16px;
+  border-bottom: 1px solid var(--ui-border);
+  background: var(--ui-section-bg);
+  color: var(--ui-text);
+  font-size: 15px;
+}
+
+.help-contents ul {
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+}
+
+.help-contents a {
+  display: block;
+  padding: 5px 8px;
+  color: var(--sk-active-button);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.help-contents a:hover,
+.help-contents a:focus-visible {
+  background: var(--ui-hover-row);
+}
+
+.help-sections {
+  display: grid;
+  gap: 16px;
+}
+
+.help-section {
+  scroll-margin-top: calc(var(--ui-nav-height) + var(--ui-pagebar-height) + 16px);
+}
+
+.help-section-body {
+  padding: 14px 16px;
+}
+
+.help-section-body :is(p, ol, ul, h3) {
+  margin: 0 0 10px;
+}
+
+.help-section-body > :last-child {
+  margin-bottom: 0;
+}
+
+.help-section-body h3 {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.help-section-body :is(ol, ul) {
+  padding-inline-start: 24px;
+}
+
+.help-section-body li + li {
+  margin-top: 5px;
+}
+
+.help-section-body kbd {
+  padding: 0 4px;
+  border: 1px solid var(--ui-border);
+  border-radius: 3px;
+  background: var(--ui-alt-row);
+}
+
+@media (max-width: 700px), (max-height: 420px) {
+  .help-contents {
+    position: static;
+  }
+}
+
+@media (max-width: 700px) {
+  .help-layout {
+    grid-template-columns: minmax(0, 1fr);
+    width: calc(100% - 20px);
+    gap: 12px;
+    margin-top: 12px;
+  }
+}
